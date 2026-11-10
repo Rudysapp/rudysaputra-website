@@ -6,7 +6,7 @@ description: "Sebuah catatan kontemplasi tentang seberapa besar peran hati dalam
 cover: ""
 coverInContent: false
 tags: [Hati, Indra, Kesadaran, Empati, Refleksi]
-featured: true
+featured: false
 featuredOrder: 1
 author: ""
 category: Thinking
