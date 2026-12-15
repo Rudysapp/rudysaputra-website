@@ -89,6 +89,7 @@ export async function getSortedPosts() {
 export type PostForList = {
     id: string;
     data: ResolvedPost["data"];
+    filePath?: string;
 };
 export async function getSortedPostsList(): Promise<PostForList[]> {
     const sortedFullPosts = await getRawSortedPosts();
@@ -97,6 +98,7 @@ export async function getSortedPostsList(): Promise<PostForList[]> {
     const sortedPostsList = sortedFullPosts.map((post) => ({
         id: post.id,
         data: post.data,
+        filePath: post.filePath,
     }));
 
     return sortedPostsList;

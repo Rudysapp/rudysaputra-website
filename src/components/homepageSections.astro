@@ -2,7 +2,8 @@
 // Milestone 2A: replace dummy content/assets below with approved real content.
 // Hero and Possibilities are locked; Navbar/Footer belong to Milestone 2B.
 import { getFeaturedPosts } from "@utils/featured";
-import { getPostUrl } from "@utils/url";
+import ImageWrapper from "@components/common/imageWrapper.astro";
+import { getFileDirFromPath, getPostUrl } from "@utils/url";
 const selectedThoughts = await getFeaturedPosts(3);
 const dateFormatter = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
@@ -224,7 +225,6 @@ const networkSelection = [
         <span>SELECTED THOUGHTS FROM JOURNAL</span>
       </div>
 
-      <!-- Editorial placeholders. Replace the shared illustration and excerpts with real articles. -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12 mt-20 max-md:mt-15">
         {selectedThoughts.map((thought) => (
           <a
@@ -232,7 +232,15 @@ const networkSelection = [
          class="group min-w-0 flex flex-col text-inherit no-underline"
          >
             <div class="aspect-[16/10] overflow-hidden bg-[#e6e0d4] dark:bg-[#282622]">
-              <div class="w-full h-full flex items-center justify-center text-sm opacity-50">Journal</div>
+              {thought.data.cover.trim() ? (
+                <ImageWrapper
+                  src={thought.data.cover.trim()}
+                  basePath={getFileDirFromPath(thought.filePath || "")}
+                  class="w-full h-full"
+                />
+              ) : (
+                <div class="w-full h-full flex items-center justify-center text-sm opacity-50">Journal</div>
+              )}
             </div>
             <p class="mt-6 mb-3 text-[0.7rem] tracking-[0.05em] text-[#737067] dark:text-[#a09d98]">{thought.data.category || "Journal"}</p>
             <h3 class="m-0 font-sans text-[clamp(1.35rem,2.3vw,2rem)] font-medium leading-[1.2] tracking-[-0.02em]">{thought.data.title}</h3>
